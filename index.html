@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>全双工语音对话系统</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎤 全双工语音对话系统</h1>
+            <p class="subtitle">智能语音问答交互体验</p>
+        </header>
+
+        <div class="main-content">
+            <div class="conversation-panel">
+                <div id="conversationHistory" class="conversation-history">
+                    <div class="welcome-message">
+                        <p>👋 欢迎使用全双工语音对话系统！</p>
+                        <p>点击下方麦克风按钮开始语音对话</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="control-panel">
+                <div class="audio-visualizer">
+                    <canvas id="audioCanvas"></canvas>
+                </div>
+                
+                <div class="button-group">
+                    <button id="startBtn" class="btn btn-primary">
+                        <span class="icon">🎤</span>
+                        <span class="text">开始对话</span>
+                    </button>
+                    <button id="stopBtn" class="btn btn-secondary" disabled>
+                        <span class="icon">⏹️</span>
+                        <span class="text">停止对话</span>
+                    </button>
+                </div>
+
+                <div class="status-indicator">
+                    <div id="statusDot" class="status-dot"></div>
+                    <span id="statusText">就绪</span>
+                </div>
+            </div>
+
+            <div class="settings-panel">
+                <div class="setting-item">
+                    <label for="apiKey">OpenAI API Key:</label>
+                    <input type="password" id="apiKey" placeholder="输入你的 OpenAI API Key">
+                    <button id="saveApiKey" class="btn btn-small">保存</button>
+                </div>
+                <div class="setting-item">
+                    <label for="modelSelect">选择模型:</label>
+                    <select id="modelSelect">
+                        <option value="gpt-4o-mini">GPT-4o Mini（推荐）</option>
+                        <option value="gpt-4o">GPT-4o</option>
+                        <option value="gpt-3.5-turbo">GPT-3.5 Turbo</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
