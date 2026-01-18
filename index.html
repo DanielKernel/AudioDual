@@ -47,16 +47,17 @@
 
             <div class="settings-panel">
                 <div class="setting-item">
-                    <label for="apiKey">OpenAI API Key:</label>
-                    <input type="password" id="apiKey" placeholder="输入你的 OpenAI API Key">
+                    <label for="apiKey">Qwen API 地址:</label>
+                    <input type="text" id="apiKey" placeholder="http://localhost:8000/v1/chat/completions">
                     <button id="saveApiKey" class="btn btn-small">保存</button>
                 </div>
                 <div class="setting-item">
                     <label for="modelSelect">选择模型:</label>
                     <select id="modelSelect">
-                        <option value="gpt-4o-mini">GPT-4o Mini（推荐）</option>
-                        <option value="gpt-4o">GPT-4o</option>
-                        <option value="gpt-3.5-turbo">GPT-3.5 Turbo</option>
+                        <option value="qwen-omni">Qwen Omni（推荐）</option>
+                        <option value="qwen-turbo">Qwen Turbo</option>
+                        <option value="qwen-plus">Qwen Plus</option>
+                        <option value="qwen-max">Qwen Max</option>
                     </select>
                 </div>
             </div>

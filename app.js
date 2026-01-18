@@ -10,8 +10,8 @@ class VoiceChatSystem {
         this.microphone = null;
         this.animationFrameId = null;
         
-        this.apiKey = localStorage.getItem('openai_api_key') || '';
-        this.model = localStorage.getItem('openai_model') || 'gpt-4o-mini';
+        this.apiUrl = localStorage.getItem('qwen_api_url') || 'http://localhost:8000/v1/chat/completions';
+        this.model = localStorage.getItem('qwen_model') || 'qwen-omni';
         
         this.conversationHistory = [];
         
@@ -36,19 +36,19 @@ class VoiceChatSystem {
         stopBtn.addEventListener('click', () => this.stopConversation());
         
         saveApiKeyBtn.addEventListener('click', () => {
-            this.apiKey = apiKeyInput.value.trim();
-            localStorage.setItem('openai_api_key', this.apiKey);
-            alert('API Key 已保存！');
+            this.apiUrl = apiKeyInput.value.trim();
+            localStorage.setItem('qwen_api_url', this.apiUrl);
+            alert('API 地址已保存！');
         });
 
         modelSelect.addEventListener('change', (e) => {
             this.model = e.target.value;
-            localStorage.setItem('openai_model', this.model);
+            localStorage.setItem('qwen_model', this.model);
         });
 
-        // 初始化 API Key 输入框
-        if (this.apiKey) {
-            apiKeyInput.value = this.apiKey;
+        // 初始化 API 地址输入框
+        if (this.apiUrl) {
+            apiKeyInput.value = this.apiUrl;
         }
         
         if (this.model) {
@@ -120,8 +120,8 @@ class VoiceChatSystem {
     }
 
     async startConversation() {
-        if (!this.apiKey) {
-            alert('请先输入并保存 OpenAI API Key！');
+        if (!this.apiUrl) {
+            alert('请先输入并保存 Qwen API 地址！');
             return;
         }
 
@@ -297,23 +297,29 @@ class VoiceChatSystem {
             }
         ];
 
-        const response = await fetch('https://api.openai.com/v1/chat/completions', {
+        // 调用本地部署的 Qwen Omni 模型
+        const response = await fetch(this.apiUrl, {
             method: 'POST',
             headers: {
-                'Content-Type': 'application/json',
-                'Authorization': `Bearer ${this.apiKey}`
+                'Content-Type': 'application/json'
             },
             body: JSON.stringify({
                 model: this.model,
                 messages: messages,
                 temperature: 0.7,
-                max_tokens: 1000
+                max_tokens: 2000
             })
         });
 
         if (!response.ok) {
-            const error = await response.json();
-            throw new Error(error.error?.message || 'API 调用失败');
+            let errorMessage = 'API 调用失败';
+            try {
+                const error = await response.json();
+                errorMessage = error.error?.message || error.message || errorMessage;
+            } catch (e) {
+                errorMessage = `HTTP ${response.status}: ${response.statusText}`;
+            }
+            throw new Error(errorMessage);
         }
 
         const data = await response.json();
@@ -443,11 +449,11 @@ class VoiceChatSystem {
     }
 
     loadSettings() {
-        const savedApiKey = localStorage.getItem('openai_api_key');
-        const savedModel = localStorage.getItem('openai_model');
+        const savedApiUrl = localStorage.getItem('qwen_api_url');
+        const savedModel = localStorage.getItem('qwen_model');
 
-        if (savedApiKey) {
-            this.apiKey = savedApiKey;
+        if (savedApiUrl) {
+            this.apiUrl = savedApiUrl;
         }
 
         if (savedModel) {
